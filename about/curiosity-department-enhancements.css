@@ -1,0 +1,310 @@
+.soft .title {
+  font-family: Caveat, cursive;
+  font-size: clamp(36px, 4.4vw, 50px);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 0.95;
+  text-transform: none;
+}
+
+.model .title {
+  font-family: "Work Sans", system-ui, sans-serif;
+  font-size: clamp(36px, 4.6vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: none;
+}
+
+.model .more p:first-child {
+  max-width: 32ch;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.web .title,
+.sec .title {
+  font-size: clamp(38px, 6vw, 68px);
+}
+
+.vibe-ui .mood {
+  font-size: 16px;
+}
+
+.ends {
+  font-size: 12px;
+}
+
+.dept-back {
+  position: fixed;
+  z-index: 1000;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  left: max(14px, env(safe-area-inset-left, 0px));
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 18px;
+  border: 1px solid #ffd84a;
+  background: #0f0e0c;
+  box-shadow: 2px 2px 0 #ff6a3d;
+  color: #f4eedf;
+  cursor: pointer;
+  font: 600 15px/1.1 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.dept-back:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #ff6a3d;
+}
+
+.dept-back:focus-visible {
+  outline: 3px solid #ffd84a;
+  outline-offset: 3px;
+}
+
+.margin-note {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .margin-note {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    left: max(20px, calc(var(--edge) - 120px));
+    pointer-events: none;
+    writing-mode: vertical-rl;
+  }
+
+  .case-margin-note {
+    top: 180px;
+    padding-left: 8px;
+    border-left: 1px dashed #aebcff80;
+    color: #aebcff;
+    font: 10px/1.5 "IBM Plex Mono", monospace;
+    letter-spacing: 0.14em;
+    transform: rotate(180deg);
+  }
+
+  .trail-margin-note {
+    top: 230px;
+    color: var(--peri);
+    font: 600 19px/1 Caveat, cursive;
+    rotate: -4deg;
+  }
+
+  .dept .trail > .st-trail,
+  .dept .holes > .st-holes {
+    right: max(20px, calc(var(--edge) - 120px));
+  }
+
+  .dept .habit > .win {
+    right: max(20px, calc(var(--edge) - 110px));
+  }
+}
+
+.theatre .pass {
+  top: 54px;
+  display: block;
+  width: 116px;
+  height: 160px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  rotate: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.theatre .pass:active {
+  cursor: grabbing;
+}
+
+.theatre .pass::before {
+  content: none;
+}
+
+.theatre.pass-motion {
+  overflow: visible;
+  z-index: 1;
+}
+
+.theatre.pass-motion .pass {
+  z-index: 60;
+}
+
+.pass-anchor {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 17px;
+  height: 17px;
+  translate: -50% -50%;
+  border: 3px solid var(--sun);
+  border-radius: 50%;
+  background: #0f0e0c;
+  box-shadow: 0 0 0 2px #0f0e0c;
+}
+
+.pass-rig {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 116px;
+  height: 160px;
+  transform: translate3d(var(--pass-x, 0px), var(--pass-y, 0px), 0) rotate(var(--pass-angle, 5deg)) scale(var(--pass-scale, 1));
+  transform-origin: 58px 44px;
+  will-change: transform;
+}
+
+.pass-strap {
+  position: absolute;
+  top: 0;
+  left: 53px;
+  width: 10px;
+  height: var(--strap-length, 44px);
+  border: 2px solid #f4eedf;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: var(--red);
+  box-shadow: 0 2px 3px #0005;
+  transform: rotate(var(--strap-angle, 0rad));
+  transform-origin: 50% 0;
+  will-change: height, transform;
+}
+
+.pass-body {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 116px;
+  height: 108px;
+  perspective: 600px;
+}
+
+.pass-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.pass.is-flipped .pass-card {
+  transform: rotateY(180deg);
+}
+
+.pass-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  backface-visibility: hidden;
+  border: 4px solid #f4eedf;
+  border-radius: 10px;
+  background: #f4eedf;
+  color: #191713;
+  box-shadow: 0 4px 10px #0007;
+  text-align: center;
+}
+
+.pass-front i {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 8px;
+  margin: 12px auto 16px;
+  border-radius: 6px;
+  background: #0f0e0c;
+}
+
+.pass-front b,
+.pass-back b {
+  display: block;
+  font: 400 26px/1 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.pass-front small {
+  display: block;
+  margin-top: 6px;
+  font: 600 12px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pass-back {
+  justify-content: center;
+  gap: 6px;
+  transform: rotateY(180deg);
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.pass-back b {
+  font-size: 23px;
+  line-height: 0.95;
+}
+
+.pass-back small {
+  font: 600 10px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pass:focus-visible {
+  outline: none;
+}
+
+.pass:focus-visible .pass-body::after {
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--sun);
+  border-radius: 14px;
+  content: "";
+  pointer-events: none;
+}
+
+.pass-dragging,
+.pass-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+@media (max-width: 700px) {
+  .dept section.theatre {
+    padding-top: 180px;
+  }
+
+  .theatre .pass {
+    top: 20px;
+    --pass-scale: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dept-back {
+    transition: none;
+  }
+
+  .pass-rig {
+    will-change: auto;
+  }
+
+  .pass-card {
+    transition: none;
+  }
+}
