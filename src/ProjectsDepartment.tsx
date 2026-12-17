@@ -14,10 +14,17 @@ const replies = ['lol depends. if my code behaves', 'give me 5 min (it will be 4
 
 export default function ProjectsDepartment({ slug, onOpenProject }: Props) {
   const [hash, setHash] = useState(readHash)
+  const [showTop, setShowTop] = useState(false)
   useEffect(() => {
     const updateHash = () => setHash(readHash())
     window.addEventListener('hashchange', updateHash)
     return () => window.removeEventListener('hashchange', updateHash)
+  }, [])
+  useEffect(() => {
+    const updateTopButton = () => setShowTop(window.scrollY > 600)
+    updateTopButton()
+    window.addEventListener('scroll', updateTopButton, { passive: true })
+    return () => window.removeEventListener('scroll', updateTopButton)
   }, [])
   const current = slug !== undefined ? slug : hash
   const projectIndex = projects.findIndex(project => project.slug === current)
@@ -34,6 +41,20 @@ export default function ProjectsDepartment({ slug, onOpenProject }: Props) {
 
   return <main className={s.root} id="projects-department">
     {projectIndex < 0 ? <Index /> : <Case i={projectIndex} open={open} />}
+    <button
+      type="button"
+      className={`${s.toTop} ${showTop ? s.toTopVisible : ''}`}
+      onClick={() => window.scrollTo({
+        top: 0,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      })}
+      aria-label="Go to the top"
+      title="Tap to go to top"
+      tabIndex={showTop ? 0 : -1}
+    >
+      <span aria-hidden="true">↑</span>
+      <span>Top</span>
+    </button>
   </main>
 }
 

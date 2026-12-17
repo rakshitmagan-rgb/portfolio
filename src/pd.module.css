@@ -108,6 +108,31 @@
 .directory button:hover .directoryPreview, .directory button:focus-visible .directoryPreview { opacity: 1; scale: 1; rotate: -1deg; }
 .marginNote { margin-top: 1rem !important; color: #716b61; font: 500 .9rem 'Shantell Sans', cursive; text-align: right; }
 
+.toTop {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: .35rem;
+  padding: .65rem .85rem;
+  border: 2px solid var(--ink);
+  background: #ffd43b;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 1rem;
+  transition: opacity .2s ease, translate .2s ease, background-color .2s ease;
+}
+.toTopVisible { opacity: 1; pointer-events: auto; translate: 0; }
+.toTop:hover { background: #fff; }
+.toTop span:first-child { font-size: 1.15rem; line-height: 1; }
+
 .project { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: 'head figure' 'body figure' 'stack stack'; gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; padding: clamp(3.5rem, 8vw, 7.5rem) max(1.25rem, calc((100vw - 72.5rem) / 2)); scroll-margin-top: 1rem; }
 .projectHead { grid-area: head; min-width: 0; align-self: end; }
 .projectMeta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
@@ -247,9 +272,10 @@
 
 @media (max-width: 560px) {
   .root { font-size: .98rem; }
-  .heroTopline { align-items: flex-start; }
-  .heroLinks { width: 100%; flex-wrap: wrap; gap: .65rem 1rem; }
-  .issue { max-width: 8rem; text-align: right; }
+  .heroTopline { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .heroTopline .hand { grid-column: 1; min-width: 0; }
+  .issue { grid-column: 2; max-width: 8rem; text-align: right; }
+  .heroLinks { grid-column: 1 / -1; width: 100%; flex-wrap: wrap; gap: .65rem 1rem; }
   .heroCopy { padding-top: 3.2rem; padding-bottom: 4.5rem; }
   .root .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
   .heroCopy > .sticker { font-size: .82rem; }
@@ -271,6 +297,8 @@
   .casePager { align-items: flex-start; }
   .casePager a { max-width: 48%; }
   .casePager strong { overflow-wrap: anywhere; }
+  .toTop { right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); min-height: 3rem; padding: .55rem .7rem; }
+  .toTop span:last-child { font-size: .82rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
