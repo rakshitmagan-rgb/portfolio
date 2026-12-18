@@ -125,6 +125,21 @@ const outputCopy = output.querySelector('.output-copy');
 const outputProject = output.querySelector('.output-project');
 const outputLink = output.querySelector('.output-link');
 const recipeButtons = document.querySelectorAll('.recipe');
+const mobileLayout = window.matchMedia('(max-width: 700px)');
+const combinationSystem = document.querySelector('.combination-system');
+
+function placeOutputForLayout() {
+  if (!mobileLayout.matches && output.parentElement !== combinationSystem) {
+    combinationSystem.appendChild(output);
+  } else if (mobileLayout.matches && output.parentElement === document.querySelector('.combination-inputs')) {
+    combinationSystem.appendChild(output);
+  }
+}
+
+function placeOutputAfterRecipe(button) {
+  if (mobileLayout.matches) button.insertAdjacentElement('afterend', output);
+  else placeOutputForLayout();
+}
 
 function clearCombination() {
   recipeButtons.forEach(button => {
@@ -138,6 +153,7 @@ function clearCombination() {
   outputProject.textContent = '';
   outputLink.hidden = true;
   outputLink.removeAttribute('href');
+  placeOutputForLayout();
 }
 
 function selectCombination(button) {
@@ -162,13 +178,28 @@ function selectCombination(button) {
     outputLink.href = item.link;
     outputLink.hidden = false;
   }
+  placeOutputAfterRecipe(button);
 }
 
 recipeButtons.forEach(button => button.addEventListener('click', () => selectCombination(button)));
 output.querySelector('.clear-combination').addEventListener('click', clearCombination);
+mobileLayout.addEventListener('change', placeOutputForLayout);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     closeTechnology();
     clearCombination();
   }
 });
+
+const toTop = document.querySelector('.skills-to-top');
+const updateToTop = () => {
+  const isVisible = window.scrollY > 600;
+  toTop.classList.toggle('is-visible', isVisible);
+  toTop.tabIndex = isVisible ? 0 : -1;
+};
+toTop.addEventListener('click', () => window.scrollTo({
+  top: 0,
+  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}));
+window.addEventListener('scroll', updateToTop, { passive: true });
+updateToTop();

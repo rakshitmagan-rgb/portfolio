@@ -92,7 +92,6 @@ function Index() {
           <a className={s.homeLink} href="../about/">About</a>
           <a className={s.homeLink} href="../experience/field-notes.html">Experience</a>
           <a className={s.homeLink} href="../skills/index.html">Skills</a>
-          <a className={s.homeLink} href="./index.html" aria-current="page">Projects</a>
           <a className={s.homeLink} href="../contact/index.html">Contact</a>
           <a className={s.homeLink} href="../">← Back to Home</a>
         </div>
