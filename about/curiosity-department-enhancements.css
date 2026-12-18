@@ -65,6 +65,21 @@
   outline-offset: 3px;
 }
 
+.dept-to-top {
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin: 24px 18px 18px auto;
+  border: 3px solid #191713;
+  border-radius: 50%;
+  background: #ffd84a;
+  color: #191713;
+  box-shadow: 5px 5px 0 #ff6a3d;
+  cursor: pointer;
+  font: 800 14px/1 "IBM Plex Mono", monospace;
+  transform: rotate(-8deg);
+}
+
 .margin-note {
   display: none;
 }

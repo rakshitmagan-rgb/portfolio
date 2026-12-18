@@ -115,14 +115,12 @@
 .marginNote { margin-top: 1rem !important; color: #716b61; font: 500 .9rem 'Shantell Sans', cursive; text-align: right; }
 
 .toTop {
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  z-index: 20;
-  display: inline-flex;
+  width: fit-content;
+  display: flex;
   min-height: 3.25rem;
   align-items: center;
   gap: .35rem;
+  margin: 2rem 0 0 auto;
   padding: .65rem .85rem;
   border: 2px solid var(--ink);
   background: #ffd43b;
@@ -130,12 +128,8 @@
   color: var(--ink);
   cursor: pointer;
   font-weight: 800;
-  opacity: 0;
-  pointer-events: none;
-  translate: 0 1rem;
-  transition: opacity .2s ease, translate .2s ease, background-color .2s ease;
+  transition: background-color .2s ease;
 }
-.toTopVisible { opacity: 1; pointer-events: auto; translate: 0; }
 .toTop:hover { background: #fff; }
 .toTop span:first-child { font-size: 1.15rem; line-height: 1; }
 
@@ -305,7 +299,7 @@
   .casePager { align-items: flex-start; }
   .casePager a { max-width: 48%; }
   .casePager strong { overflow-wrap: anywhere; }
-  .toTop { right: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); min-height: 3rem; padding: .55rem .7rem; }
+  .toTop { margin-right: .75rem; min-height: 3rem; padding: .55rem .7rem; }
   .toTop span:last-child { font-size: .82rem; }
 }
 

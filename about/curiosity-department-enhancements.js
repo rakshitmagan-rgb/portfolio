@@ -391,6 +391,21 @@
     document.body.appendChild(button);
   }
 
+  function addToTopButton() {
+    if (document.querySelector(".dept-to-top")) return;
+    const button = document.createElement("button");
+    button.className = "dept-to-top";
+    button.type = "button";
+    button.textContent = "UP";
+    button.setAttribute("aria-label", "Go to top");
+    button.addEventListener("click", () => window.scrollTo({
+      top: 0,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    }));
+    document.body.appendChild(button);
+
+  }
+
   function addMarginNotes() {
     const notes = [
       [".dept .case", "case-margin-note", "FILE NO. 002 / SUBJECT: RAKSHIT"],
@@ -411,6 +426,7 @@
   function scan() {
     document.querySelectorAll(".theatre .pass").forEach(enhancePass);
     addBackButton();
+    addToTopButton();
     addMarginNotes();
   }
 

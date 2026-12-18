@@ -13,6 +13,26 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--yellow); outline-
 .topbar-links { display:flex; gap:24px; }
 .topbar a:hover { color:var(--yellow); }
 
+.experience-to-top {
+  width: fit-content;
+  display: flex;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 7px;
+  margin: 24px 18px 24px auto;
+  padding: 8px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  cursor: pointer;
+  font: 700 9px/1 'IBM Plex Mono', monospace;
+  letter-spacing: .08em;
+}
+
+.experience-to-top span { font-size: 18px; }
+
 .manifesto { min-height:690px; position:relative; overflow:hidden; background:var(--ink); color:var(--white); padding:54px 32px 64px; }
 .manifesto-tag { margin:0; color:var(--yellow); font-size:11px; font-weight:700; letter-spacing:.14em; }
 .manifesto-grid { width:min(1180px,calc(100% - 64px)); margin:58px auto 0; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:48px; align-items:end; }

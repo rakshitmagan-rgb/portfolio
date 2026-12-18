@@ -218,7 +218,20 @@ a:focus-visible, button:focus-visible {
 
 .final-wink { padding: 24px clamp(20px, 5vw, 76px) 22px; background: var(--hello-red); color: var(--hello-ink); }
 .ending-topline { padding-bottom: 13px; border-bottom: 1px solid #17171780; }
-.back-to-top { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; }
+.back-to-top {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 2px solid #171717;
+  background: #b9d5ff;
+  color: #171717;
+  box-shadow: 5px 5px 0 #171717;
+  text-decoration: none;
+  font: 800 10px/1 "IBM Plex Mono", monospace;
+  letter-spacing: .08em;
+}
 .back-to-top span { font-size: 17px; transition: transform .16s; }
 .back-to-top:hover span { transform: translateY(-3px); }
 .ending-content { position: relative; min-height: 490px; display: flex; align-items: center; justify-content: center; max-width: 1250px; margin: auto; }

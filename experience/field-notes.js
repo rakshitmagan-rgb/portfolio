@@ -58,3 +58,17 @@ if ('IntersectionObserver' in window) {
   }, { threshold:[.18,.35,.55], rootMargin:'-12% 0px -52%' });
   sections.forEach(section => observer.observe(section));
 }
+
+  if (!document.querySelector('.experience-to-top')) {
+    const toTop = document.createElement('button');
+    toTop.className = 'experience-to-top';
+    toTop.type = 'button';
+    toTop.setAttribute('aria-label', 'Go to top');
+    toTop.innerHTML = '<span aria-hidden="true">↑</span><b>TOP</b>';
+    toTop.addEventListener('click', () => window.scrollTo({
+      top: 0,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    }));
+    document.body.appendChild(toTop);
+
+  }
