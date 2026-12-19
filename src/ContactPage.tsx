@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './contact.css';
-import resumeUrl from '../Rakshit_Magan_Resume (1).docx?url';
+import resumeUrl from '../Rakshit_Magan_Resume.pdf?url';
 
 const email = 'rakshitmagn@gmail.com';
 const github = 'https://github.com/rakshitmagan-rgb/my-portfolio';
@@ -165,11 +165,11 @@ export default function ContactPage() {
             <span className="note-detail">Let’s talk work.</span>
             <span className="note-cross" aria-hidden="true">↗</span>
           </a>
-          <a className="not-listed resume-note" href={resumeUrl} download="Rakshit_Magan_Resume.docx" aria-label="Download Rakshit Magan's resume as a DOCX document">
+          <a className="not-listed resume-note" href={resumeUrl} download="Rakshit_Magan_Resume.pdf" aria-label="Download Rakshit Magan's resume as a PDF document">
             <span className="note-number">03 / THE FORMAL PAPERWORK</span>
             <span className="resume-mark" aria-hidden="true"><i /><i /><i /></span>
             <span className="note-title">RESUME</span>
-            <span className="note-detail">The official version.<br />Download the DOCX ↗</span>
+            <span className="note-detail">The official version.<br />Download the PDF ↗</span>
           </a>
         </div>
       </section>
